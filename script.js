@@ -46,7 +46,7 @@
      --------------------------------------------------------- */
   const CONFIG = {
     herName: 'Noouuuryyyy',
-    yourName: '[Your Name]',
+    yourName: 'Ahmed',
     relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
     photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
     imageExt: 'jpg',      // change if you use png/webp
@@ -243,7 +243,7 @@
     { date: 'Chapter Five', title: 'Goodbye For A While', desc: 'When I finished my term and travelled, and suddenly there was distance between us.' },
     { date: 'Chapter Six', title: 'Every Day, All Day', desc: 'How we stayed close by talking every single day, all through the vacation.' },
     { date: 'Chapter Seven', title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
-    { date: 'Chapter Eight', title: 'Our First Kiss', desc: 'The day we went out again, had fun together, and shared our first real kiss.' },
+    { date: 'Chapter Eight', title: 'A day that u love and i really hate but i made it for u only', desc: 'The day we went out again, had fun together, and shared our first real kiss.' },
     { date: 'Chapter Nine', title: 'ElA7ya2', desc: 'The place that became one of the most important parts of our story, full of our walks and memories.' },
     { date: 'Chapter Ten', title: 'Still Us', desc: 'Where we are now — a story that started from one simple message and is still being written.' },
   ];
@@ -430,16 +430,18 @@
   renderReasonsBatch(); // first batch of 20
 
   /* ---------------------------------------------------------
-     13. POLAROID WALL — 20 photos, randomized rotation
+     13. POLAROID WALL — 30 photos, randomized rotation
      --------------------------------------------------------- */
   const polaroidCaptions = [
     '\u2764\ufe0f', 'the worst day for me the happiest for u', '\u0627\u0633\u062a\u0639\u0628\u0627\u0637\u0643', 'you was almost full this day\ud83d\ude09', 'the first chat',
     'a cute pic', 'second date', 'a day u like it too much \ud83d\ude09', 'Elhelal', 'one of my favorites',
     'my favorite', 'an important miror pic\ud83d\ude09', 'warm photo', 'elA7ya2', 'first coffee date not ended by having fun\ud83d\ude09',
-    'first night chat', '\ud83d\ude09', 'prom best photo', '..', 'first date'
+    'first night chat', '\ud83d\ude09', 'prom best photo', '..', 'first date',
+    'another memory', 'us again', 'another favorite', 'that moment', 'still us',
+    'one more memory', 'us, again', 'another day with you', 'a memory I keep', 'more of us'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
-  for (let i = 1; i <= 20; i++) {
+  for (let i = 1; i <= 30; i++) {
     const p = document.createElement('div');
     p.className = 'polaroid';
     const rot = (Math.random() * 16 - 8).toFixed(1);

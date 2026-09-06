@@ -47,7 +47,7 @@
   const CONFIG = {
     herName: 'Noouuuryyyy',
     yourName: '[Your Name]',
-    relationshipStart: '2007-09-09T00:00:00', // <-- change to your real start date
+    relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
     photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
     imageExt: 'jpg',      // change if you use png/webp
   };
@@ -239,7 +239,7 @@
     { date: 'Chapter Six', title: 'Every Day, All Day', desc: 'How we stayed close by talking every single day, all through the vacation.' },
     { date: 'Chapter Seven', title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
     { date: 'Chapter Eight', title: 'Our First Kiss', desc: 'The day we went out again, had fun together, and shared our first real kiss.' },
-    { date: 'Chapter Nine', title: 'El Hayy El Asher', desc: 'The place that became one of the most important parts of our story, full of our walks and memories.' },
+    { date: 'Chapter Nine', title: 'ElA7ya2', desc: 'The place that became one of the most important parts of our story, full of our walks and memories.' },
     { date: 'Chapter Ten', title: 'Still Us', desc: 'Where we are now — a story that started from one simple message and is still being written.' },
   ];
 
@@ -271,7 +271,7 @@
     { title: 'My First Hug With You', desc: 'The first time I got to hug you — nervous, happy, and a little surreal.' },
     { title: 'That First Kiss On Your Cheek', desc: 'A small moment that meant so much more than it looked like.' },
     { title: 'Our First Kiss', desc: 'The day everything between us became even more real.' },
-    { title: 'El Hayy El Asher', desc: 'The place filled with so many of our walks, talks, and memories.' },
+    { title: 'ElA7ya2', desc: 'The place filled with so many of our walks, talks, and memories.' },
   ];
   const momentsGrid = document.getElementById('momentsGrid');
   moments.forEach((m, i) => {
@@ -373,14 +373,14 @@
     'I love that our first kiss became another chapter in everything we had already built together.',
     'I love how much closer we became after that.',
     'I love that our relationship kept growing without needing to force anything.',
-    'I love El Hayy El Asher because it stopped feeling like just a place to me.',
-    'I love that El Hayy El Asher became one of the places that immediately makes me think of us.',
-    'I love all the times we walked around El Hayy El Asher together.',
+    'I love ElA7ya2 because it stopped feeling like just a place to me.',
+    'I love that ElA7ya2 became one of the places that immediately makes me think of us.',
+    'I love all the times we walked around ElA7ya2 together.',
     'I love all the conversations we had there.',
     'I love all the times we laughed there.',
     'I love how many memories somehow ended up being connected to that place.',
     'I love that an ordinary place became special simply because I experienced so much of us there.',
-    'I love that whenever I think about El Hayy El Asher, I don\u2019t just think about the place \u2014 I think about you.',
+    'I love that whenever I think about ElA7ya2, I don\u2019t just think about the place \u2014 I think about you.',
     'I love every little memory we made there, even the ones that probably looked completely ordinary to anyone else.',
     'I love visiting you at your house.',
     'I love that I never needed some huge plan for a day with you to feel special.',
@@ -429,7 +429,7 @@
      --------------------------------------------------------- */
   const polaroidCaptions = [
     'where it all started', 'one little message', 'our first date', 'that walk', 'finally together again',
-    'my first hug with you', 'that first kiss', 'our place', 'El Hayy El Asher', 'another favorite memory',
+    'my first hug with you', 'that first kiss', 'our place', 'ElA7ya2', 'another favorite memory',
     'just us', 'one of my favorite days', 'still smiling', 'this one means a lot', 'another chapter',
     'us :)', 'that day', 'my favorite', 'golden hour', 'lucky me'
   ];
@@ -456,7 +456,7 @@
     { text: 'I still love that you found little reasons to talk to me.', attr: 'You & Me' },
     { text: 'Distance changed where we were, not how close we felt.', attr: 'You & Me' },
     { text: 'Some places become special because of the people you share them with.', attr: 'You & Me' },
-    { text: 'El Hayy El Asher will always remind me of us.', attr: 'You & Me' },
+    { text: 'ElA7ya2 will always remind me of us.', attr: 'You & Me' },
     { text: 'I didn\u2019t know that first conversation would become all of this.', attr: 'You & Me' },
   ];
   const quotesTrack = document.getElementById('quotesTrack');

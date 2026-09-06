@@ -63,8 +63,13 @@
   }
   function imgFallback(el, n) {
     el.onerror = () => {
-      el.onerror = null;
-      el.src = `assets/images/${n}.svg`;
+      // .jpg didn't work — try .jpeg next
+      el.onerror = () => {
+        // .jpeg didn't work either — fall back to placeholder
+        el.onerror = null;
+        el.src = `assets/images/${n}.svg`;
+      };
+      el.src = `assets/images/${n}.jpeg`;
     };
   }
 

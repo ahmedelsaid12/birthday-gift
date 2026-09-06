@@ -433,10 +433,10 @@
      13. POLAROID WALL — 20 photos, randomized rotation
      --------------------------------------------------------- */
   const polaroidCaptions = [
-    'where it all started', 'one little message', 'our first date', 'that walk', 'finally together again',
-    'my first hug with you', 'that first kiss', 'our place', 'ElA7ya2', 'another favorite memory',
-    'just us', 'one of my favorite days', 'still smiling', 'this one means a lot', 'another chapter',
-    'us :)', 'that day', 'my favorite', 'golden hour', 'lucky me'
+    '\u2764\ufe0f', 'the worst day for me the happiest for u', '\u0627\u0633\u062a\u0639\u0628\u0627\u0637\u0643', 'you was almost full this day\ud83d\ude09', 'the first chat',
+    'a cute pic', 'second date', 'a day u like it too much \ud83d\ude09', 'Elhelal', 'one of my favorites',
+    'my favorite', 'an important miror pic\ud83d\ude09', 'warm photo', 'elA7ya2', 'first coffee date not ended by having fun\ud83d\ude09',
+    'first night chat', '\ud83d\ude09', 'prom best photo', '..', 'first date'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
   for (let i = 1; i <= 20; i++) {

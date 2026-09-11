@@ -430,29 +430,31 @@ const moments = [
   /* ---------------------------------------------------------
      13. POLAROID WALL — 30 photos, randomized rotation
      --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     13. POLAROID WALL — 29 photos, randomized rotation
+     --------------------------------------------------------- */
   const polaroidCaptions = [
-    'the first message', 'the worst day for me the happiest for u', 'first day as a hijabi', 'first coffee date then it went better after', 'a cute pic',
-    'second date', 'a bed that can say alot about us \ud83d\ude09', 'a day u like it too much \ud83d\ude09', 'first date', 'my favorite',
-    'one of my favorite', 'warm photo', 'a random chat at the beginning', 'you was almost full this day\ud83d\ude09', 'first night chat',
-    '\ud83d\ude09\ud83d\ude09', 'a date a long while ( u dont remember that day)', '\ud83d\ude09\ud83d\ude09', 'a cute one', 'a warm memory',
-    'i hate that day really', 'look at your face in this one\ud83d\ude09\ud83d\ude09', 'my wallpaper', 'ana 3ady', 'a photo for a memory',
-    '\u0627\u0633\u062a\u0639\u0628\u0627\u0637\u0643', 'after a very long while we were back', 'a lovely day', '\u2764\ufe0f'
+    'the first message', 'the worst day for me the happiest for u', 'first day as a hijabi', 'first coffee date then it went better after',
+    'a cute pic', 'second date', 'a bed that can say alot about us 😉', 'a day u like it too much 😉', 'first date',
+    'my favorite', 'one of my favorite', 'warm photo', 'a random chat at the beginning', 'you was almost full this day😉',
+    'first night chat', '😉😉', 'a date a long while ( u dont remember that day)', '😉😉', 'a cute one',
+    'a warm memory', 'i hate that day really', 'look at your face in this one😉😉', 'my wallpaper', 'ana 3ady',
+    'a photo for a memory', 'استعباطك', 'after a very long while we were back', 'a lovely day', '❤️'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
-  for (let i = 1; i <= CONFIG.photoCount; i++) {
+  for (let i = 1; i <= 29; i++) {
     const p = document.createElement('div');
     p.className = 'polaroid';
     const rot = (Math.random() * 16 - 8).toFixed(1);
     p.style.setProperty('--r', `${rot}deg`);
     const imgNum = i;
-    const cap = polaroidCaptions[i % polaroidCaptions.length];
+    const cap = polaroidCaptions[(i - 1) % polaroidCaptions.length];
     p.innerHTML = `
       <img data-n="${imgNum}" alt="Polaroid ${i}" loading="lazy">
       <div class="polaroid-cap">${cap}</div>
     `;
     polaroidWall.appendChild(p);
   }
-
   /* ---------------------------------------------------------
      14. QUOTES CAROUSEL
      --------------------------------------------------------- */

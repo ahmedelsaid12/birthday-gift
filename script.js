@@ -301,7 +301,7 @@
     'I love your laugh.',
     'I love how our story started.',
     'I love how you randomly messaged me that day.',
-    'I really love your body, all of it.',
+    ' I really love YOUR ASS.',
     'I love listening to you talk.',
     'I love how close we are and how we get closer every day.',
     'I love our dates.',
@@ -313,7 +313,7 @@
     'I love how much you\u2019re like me.',
     'I love that you\u2019re \u0635\u0639\u064a\u062f\u064a\u0629.',
     'I love that you\u2019re always trying to become better.',
-    'I love how much I want you, every part of you.',
+    'I love your wet pussy so much.',
     'I love the way your mind works because you make me laugh so much.',
     'I love the way you talk.',
     'I love how you always worry that you\u2019re not doing enough, even though you\u2019re always trying your best.',
@@ -446,7 +446,7 @@
     p.className = 'polaroid';
     const rot = (Math.random() * 16 - 8).toFixed(1);
     p.style.setProperty('--r', `${rot}deg`);
-    const imgNum = ((i * 7) % CONFIG.photoCount) + 1;
+    const imgNum = i;
     const cap = polaroidCaptions[i % polaroidCaptions.length];
     p.innerHTML = `
       <img data-n="${imgNum}" alt="Polaroid ${i}" loading="lazy">

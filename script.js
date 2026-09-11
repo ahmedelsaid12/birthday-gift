@@ -54,11 +54,11 @@
     // if you add more songs later — everything else adjusts automatically.
     songs: [
       'assets/music/song.mp3',
-      'assets/music/song2.mp3',
-      'assets/music/song3.mp3',
-      'assets/music/song4.mp3',
-      'assets/music/song5.mp3',
-      'assets/music/song6.mp3',
+      'assets/music/song%202.mp3',
+      'assets/music/song%203.mp3',
+      'assets/music/song%204.mp3',
+      'assets/music/song%205.mp3',
+      'assets/music/song%206.mp3',
     ],
   };
 

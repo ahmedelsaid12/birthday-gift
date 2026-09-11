@@ -268,16 +268,16 @@
   /* ---------------------------------------------------------
      11. FAVORITE MOMENTS — 8 cards
      --------------------------------------------------------- */
-  const moments = [
-    { title: 'That First message', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
-    { title: 'The First Date', desc: The Zamalek match day — walking, talking, laughing, joking around like we\u2019d done it forever.' },
-    { title: 'Our First Kiss', desc: 'The day everything between us became even more real.' },
-    { title: 'The Day We Met Again', desc: 'After all that distance, finally seeing you standing in front of me.' },
-    { title: 'My First Hug With You', desc: 'The first time I got to hug you — nervous, happy, and a little surreal.' },
-    { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
-    { title: 'Me In Your Place', desc: '' },
-    { title: 'El Helal', desc: 'A place where everything start.' },
-  ];
+const moments = [
+  { title: 'That First Conversation', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
+  { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
+  { title: 'The First Date', desc: 'The Zamalek match day — walking, talking, laughing, joking around like we\u2019d done it forever.' },
+  { title: 'The Day We Met Again', desc: 'After all that distance, finally seeing you standing in front of me.' },
+  { title: 'My First Hug With You', desc: 'The first time I got to hug you — nervous, happy, and a little surreal.' },
+  { title: 'Our First Kiss', desc: 'The day everything between us became even more real.' },
+  { title: 'Me In Your Place', desc: '' },
+  { title: 'El Helal', desc: 'A place where everything start.' },
+];
   const momentsGrid = document.getElementById('momentsGrid');
   moments.forEach((m, i) => {
     const card = document.createElement('div');

@@ -436,14 +436,18 @@ const moments = [
    /* ---------------------------------------------------------
      13. POLAROID WALL — 30 photos, randomized rotation
      --------------------------------------------------------- */
+   /* ---------------------------------------------------------
+     13. POLAROID WALL — 30 photos, randomized rotation
+     --------------------------------------------------------- */
   const polaroidCaptions = [
-    'the first message', 'the worst day for me the happiest for u', 'first day as a hijabi', 'first coffee date then it went better after',
-    'a cute pic', 'second date', 'a bed that can say alot about us 😉', 'a day u like it too much 😉', 'first date',
-    'my favorite', 'one of my favorite', 'warm photo', 'a random chat at the beginning', 'you was almost full this day😉',
-    'first night chat', '😉😉', 'a date a long while ( u dont remember that day)', '😉😉', 'a cute one',
-    'a warm memory', 'i hate that day really', 'look at your face in this one😉😉', 'my wallpaper', 'ana 3ady',
-    'a photo for a memory', 'استعباطك', 'after a very long while we were back', 'a lovely day', '❤️',
-    'CAPTION_30_PLACEHOLDER'
+    'the first message', 'a random chat at the beginning', 'استعباطك', 'first date❤️',
+    'look at your face in this one😉😉', 'my favorite pic ever', '😉😉', 'the worst day for me the happiest for u',
+    'you was almost full this day😉', 'after a very long while we were back', 'one of my favorite', 'my wallpaper',
+    'our second date photo', 'a lovely one', 'first day as a hijabi', '..',
+    'a warm one', 'a lovely one', 'just me', 'a bed that can say alot about us 😉',
+    'a warm one', 'first coffee date then it went better after😉😉', 'my fav', 'I really love this photo',
+    'a warm photo', 'the same coffee date (شربت وراكي وكنتي لسا مرجعه)', 'the warmest photo', 'tamam',
+    '❤️', 'after a long while date ( u dont remember that day)'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
   for (let i = 1; i <= 30; i++) {

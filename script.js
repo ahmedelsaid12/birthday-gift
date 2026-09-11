@@ -433,16 +433,20 @@ const moments = [
   /* ---------------------------------------------------------
      13. POLAROID WALL — 29 photos, randomized rotation
      --------------------------------------------------------- */
+   /* ---------------------------------------------------------
+     13. POLAROID WALL — 30 photos, randomized rotation
+     --------------------------------------------------------- */
   const polaroidCaptions = [
     'the first message', 'the worst day for me the happiest for u', 'first day as a hijabi', 'first coffee date then it went better after',
     'a cute pic', 'second date', 'a bed that can say alot about us 😉', 'a day u like it too much 😉', 'first date',
     'my favorite', 'one of my favorite', 'warm photo', 'a random chat at the beginning', 'you was almost full this day😉',
     'first night chat', '😉😉', 'a date a long while ( u dont remember that day)', '😉😉', 'a cute one',
     'a warm memory', 'i hate that day really', 'look at your face in this one😉😉', 'my wallpaper', 'ana 3ady',
-    'a photo for a memory', 'استعباطك', 'after a very long while we were back', 'a lovely day', '❤️'
+    'a photo for a memory', 'استعباطك', 'after a very long while we were back', 'a lovely day', '❤️',
+    'CAPTION_30_PLACEHOLDER'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
-  for (let i = 1; i <= 29; i++) {
+  for (let i = 1; i <= 30; i++) {
     const p = document.createElement('div');
     p.className = 'polaroid';
     const rot = (Math.random() * 16 - 8).toFixed(1);

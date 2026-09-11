@@ -242,7 +242,7 @@
     { date: 'Chapter Four', title: 'Our First Date', desc: 'The day of the Zamalek match — walking together, talking, joking, laughing, and realizing how special it felt.' },
     { date: 'Chapter Five', title: 'Goodbye For A While', desc: 'When I finished my term and travelled, and suddenly there was distance between us.' },
     { date: 'Chapter Six', title: 'Every Day, All Day', desc: 'How we stayed close by talking every single day, all through the vacation.' },
-    { date: 'Chapter Seven', title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
+   { date: 'Chapter Seven', title: 'My Favorite Kiss', desc: 'Not our first, but the one I think about the most .' },
     { date: 'Chapter Eight', title: 'A day that u love and i really hate but i made it for u only', desc: '' },
     { date: 'Chapter Nine', title: 'ElA7ya2', desc: 'The place that became one of the most important parts of our story, full of our walks and memories.' },
     { date: 'Chapter Ten', title: 'Still Us', desc: 'Where we are now — a story that started from one simple message and is still being written.' },
@@ -268,16 +268,16 @@
   /* ---------------------------------------------------------
      11. FAVORITE MOMENTS — 8 cards
      --------------------------------------------------------- */
-  const moments = [
-    { title: 'That First Conversation', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
-    { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
+const moments = [
+    { title: 'That First message', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
     { title: 'The First Date', desc: 'The Zamalek match day — walking, talking, laughing, joking around like we\u2019d done it forever.' },
+    { title: 'Our First Kiss', desc: 'The day everything between us became even more real.' },
     { title: 'The Day We Met Again', desc: 'After all that distance, finally seeing you standing in front of me.' },
-    { title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
-    { title: 'My Favorite Kiss', desc: 'Not our first, but the one I think about the most — the day it felt like nothing could touch us.' },
-    { title: 'Me In Your Place', desc: '', imgNum: 29 },
+    { title: 'My First Hug With You', desc: 'The first time I got to hug you — nervous, happy, and a little surreal.' },
+    { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
+    { title: 'Me In Your Place', desc: '' },
     { title: 'El Helal', desc: 'A place where everything start.' },
-  ];
+];
   const momentsGrid = document.getElementById('momentsGrid');
   moments.forEach((m, i) => {
     const card = document.createElement('div');

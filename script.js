@@ -300,10 +300,10 @@ const moments = [
   const reasonTemplates = [
     'I love your laugh.',
     'I love how our story started.',
-    'I love how you randomly messaged me that day.',
+    'I really really really love YOur Ass.',
     'I love listening to you talk.',
     'I love how close we are and how we get closer every day.',
-    'I love our dates.',
+    'I love YOur wet pussy.',
     'I love your eyes.',
     'I love your smile.',
     'I love making you happy.',

@@ -48,7 +48,7 @@
     herName: 'Noouuuryyyy',
     yourName: 'Ahmed',
     relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
-    photoCount: 29,       // gallery images: assets/images/1.jpg ... 29.jpg
+    photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
     imageExt: 'jpg',      // change if you use png/webp
   };
 
@@ -428,7 +428,7 @@ const moments = [
   renderReasonsBatch(); // first batch of 20
 
   /* ---------------------------------------------------------
-     13. POLAROID WALL — 29 photos, randomized rotation
+     13. POLAROID WALL — 30 photos, randomized rotation
      --------------------------------------------------------- */
   const polaroidCaptions = [
     'the first message', 'the worst day for me the happiest for u', 'first day as a hijabi', 'first coffee date then it went better after', 'a cute pic',
@@ -439,7 +439,7 @@ const moments = [
     '\u0627\u0633\u062a\u0639\u0628\u0627\u0637\u0643', 'after a very long while we were back', 'a lovely day', '\u2764\ufe0f'
   ];
   const polaroidWall = document.getElementById('polaroidWall');
-  for (let i = 1; i <= 29; i++) {
+  for (let i = 1; i <= CONFIG.photoCount; i++) {
     const p = document.createElement('div');
     p.className = 'polaroid';
     const rot = (Math.random() * 16 - 8).toFixed(1);

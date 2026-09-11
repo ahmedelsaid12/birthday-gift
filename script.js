@@ -47,7 +47,7 @@
   const CONFIG = {
     herName: 'Noouuuryyyy',
     yourName: 'Ahmed',
-    relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
+    relationshipStart: '2023-09-09T00:00:00', // <-- change to your real start date
     photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
     imageExt: 'jpg',      // change if you use png/webp
     // All songs available in assets/music/. Add or remove filenames here
@@ -690,16 +690,20 @@ renderReasonsBatch();
      set of songs plays each visit, in a new random order each
      time. When one song ends, the next one in the shuffled
      order starts automatically. Once all songs have played,
-     it reshuffles and keeps going.
+     it reshuffles and keeps going. If a file fails to load
+     (bad filename, 404, etc.) it's skipped automatically so
+     the whole player doesn't go silent.
      --------------------------------------------------------- */
   let playlist = shuffleArray(CONFIG.songs);
   let playlistIndex = 0;
+  let wantsToPlay = false; // tracks intent so we can resume after loading a new src
 
   function loadCurrentSong() {
     bgMusic.src = playlist[playlistIndex];
+    bgMusic.load(); // force the browser to actually pick up the new src
   }
 
-  function playNextSong() {
+  function advanceToNextSong() {
     playlistIndex++;
     if (playlistIndex >= playlist.length) {
       // Played through the whole set — reshuffle for a new random order
@@ -707,26 +711,38 @@ renderReasonsBatch();
       playlistIndex = 0;
     }
     loadCurrentSong();
-    playMusic();
+    if (wantsToPlay) playMusic();
   }
 
   // When the current song finishes, move on to the next random one
-  bgMusic.addEventListener('ended', playNextSong);
+  bgMusic.addEventListener('ended', advanceToNextSong);
+
+  // If a song fails to load (wrong filename, 404, etc.), skip it
+  // instead of leaving the player stuck silent.
+  bgMusic.addEventListener('error', () => {
+    console.warn('Could not load song:', playlist[playlistIndex]);
+    advanceToNextSong();
+  });
 
   loadCurrentSong();
 
   function playMusic() {
-    bgMusic.play().then(() => {
-      musicToggle.classList.add('playing');
-      iconPlay.style.display = 'none';
-      iconPause.style.display = '';
-      musicHint.classList.add('hidden');
-    }).catch(() => {
-      // Autoplay blocked — show hint, wait for interaction
-      musicHint.classList.remove('hidden');
-    });
+    wantsToPlay = true;
+    const p = bgMusic.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        musicToggle.classList.add('playing');
+        iconPlay.style.display = 'none';
+        iconPause.style.display = '';
+        musicHint.classList.add('hidden');
+      }).catch(() => {
+        // Autoplay blocked — show hint, wait for interaction
+        musicHint.classList.remove('hidden');
+      });
+    }
   }
   function pauseMusic() {
+    wantsToPlay = false;
     bgMusic.pause();
     musicToggle.classList.remove('playing');
     iconPlay.style.display = '';

@@ -50,7 +50,27 @@
     relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
     photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
     imageExt: 'jpg',      // change if you use png/webp
+    // All songs available in assets/music/. Add or remove filenames here
+    // if you add more songs later — everything else adjusts automatically.
+    songs: [
+      'assets/music/song.mp3',
+      'assets/music/song2.mp3',
+      'assets/music/song3.mp3',
+      'assets/music/song4.mp3',
+      'assets/music/song5.mp3',
+      'assets/music/song6.mp3',
+    ],
   };
+
+  /* Fisher-Yates shuffle — returns a new shuffled array, doesn't mutate input */
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
   /* ---------------------------------------------------------
      1. IMAGE RESOLUTION HELPER
@@ -664,6 +684,36 @@ renderReasonsBatch();
 
   bgMusic.volume = 0.3;
   let userMuted = false;
+
+  /* ---------------------------------------------------------
+     PLAYLIST — freshly shuffled every page load, so the whole
+     set of songs plays each visit, in a new random order each
+     time. When one song ends, the next one in the shuffled
+     order starts automatically. Once all songs have played,
+     it reshuffles and keeps going.
+     --------------------------------------------------------- */
+  let playlist = shuffleArray(CONFIG.songs);
+  let playlistIndex = 0;
+
+  function loadCurrentSong() {
+    bgMusic.src = playlist[playlistIndex];
+  }
+
+  function playNextSong() {
+    playlistIndex++;
+    if (playlistIndex >= playlist.length) {
+      // Played through the whole set — reshuffle for a new random order
+      playlist = shuffleArray(CONFIG.songs);
+      playlistIndex = 0;
+    }
+    loadCurrentSong();
+    playMusic();
+  }
+
+  // When the current song finishes, move on to the next random one
+  bgMusic.addEventListener('ended', playNextSong);
+
+  loadCurrentSong();
 
   function playMusic() {
     bgMusic.play().then(() => {

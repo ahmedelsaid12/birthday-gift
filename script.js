@@ -243,7 +243,7 @@
     { date: 'Chapter Five', title: 'Goodbye For A While', desc: 'When I finished my term and travelled, and suddenly there was distance between us.' },
     { date: 'Chapter Six', title: 'Every Day, All Day', desc: 'How we stayed close by talking every single day, all through the vacation.' },
     { date: 'Chapter Seven', title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
-    { date: 'Chapter Eight', title: 'A day that u love and i really hate but i made it for u only', desc: 'The day we went out again, had fun together, and shared our first real kiss.' },
+    { date: 'Chapter Eight', title: 'A day that u love and i really hate but i made it for u only', desc: '' },
     { date: 'Chapter Nine', title: 'ElA7ya2', desc: 'The place that became one of the most important parts of our story, full of our walks and memories.' },
     { date: 'Chapter Ten', title: 'Still Us', desc: 'Where we are now — a story that started from one simple message and is still being written.' },
   ];
@@ -259,7 +259,7 @@
         <div class="timeline-img"><img data-n="${imgNum}" alt="${m.title}"></div>
         <p class="timeline-date">${m.date}</p>
         <h3 class="timeline-title">${m.title}</h3>
-        <p class="timeline-desc">${m.desc}</p>
+        ${m.desc ? `<p class="timeline-desc">${m.desc}</p>` : ''}
       </div>
     `;
     timelineList.appendChild(item);
@@ -268,21 +268,21 @@
   /* ---------------------------------------------------------
      11. FAVORITE MOMENTS — 8 cards
      --------------------------------------------------------- */
-const moments = [
-  { title: 'That First Conversation', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
-  { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
-  { title: 'The First Date', desc: 'The Zamalek match day — walking, talking, laughing, joking around like we\u2019d done it forever.' },
-  { title: 'The Day We Met Again', desc: 'After all that distance, finally seeing you standing in front of me.' },
-  { title: 'My First Hug With You', desc: 'The first time I got to hug you — nervous, happy, and a little surreal.' },
-  { title: 'Our First Kiss', desc: 'The day everything between us became even more real.' },
-  { title: 'Me In Your Place', desc: '' },
-  { title: 'El Helal', desc: 'A place where everything start.' },
-];
+  const moments = [
+    { title: 'That First Conversation', desc: 'The first long conversation that started everything — I didn\u2019t want it to end.' },
+    { title: 'Those Story Replies', desc: 'The little moments you\u2019d reply to my stories, and I secretly loved the excuse to talk to you.' },
+    { title: 'The First Date', desc: 'The Zamalek match day — walking, talking, laughing, joking around like we\u2019d done it forever.' },
+    { title: 'The Day We Met Again', desc: 'After all that distance, finally seeing you standing in front of me.' },
+    { title: 'Our First Hug', desc: 'Finally seeing each other again, our first hug, and my first kiss on your cheek.' },
+    { title: 'My Favorite Kiss', desc: 'Not our first, but the one I think about the most — the day it felt like nothing could touch us.' },
+    { title: 'Me In Your Place', desc: '', imgNum: 29 },
+    { title: 'El Helal', desc: 'A place where everything start.' },
+  ];
   const momentsGrid = document.getElementById('momentsGrid');
   moments.forEach((m, i) => {
     const card = document.createElement('div');
     card.className = 'moment-card fade-up';
-    const imgNum = ((i * 3) % CONFIG.photoCount) + 1;
+    const imgNum = m.imgNum || (((i * 3) % CONFIG.photoCount) + 1);
     card.innerHTML = `
       <img data-n="${imgNum}" alt="${m.title}" loading="lazy">
       <div class="moment-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1 7 3.9 9.6 4.7 12 7.4c2.4-2.7 5-3.5 7.4-2.3 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg></div>
@@ -301,7 +301,6 @@ const moments = [
     'I love your laugh.',
     'I love how our story started.',
     'I love how you randomly messaged me that day.',
-    ' I really love YOUR ASS.',
     'I love listening to you talk.',
     'I love how close we are and how we get closer every day.',
     'I love our dates.',
@@ -313,7 +312,6 @@ const moments = [
     'I love how much you\u2019re like me.',
     'I love that you\u2019re \u0635\u0639\u064a\u062f\u064a\u0629.',
     'I love that you\u2019re always trying to become better.',
-    'I love your wet pussy so much.',
     'I love the way your mind works because you make me laugh so much.',
     'I love the way you talk.',
     'I love how you always worry that you\u2019re not doing enough, even though you\u2019re always trying your best.',

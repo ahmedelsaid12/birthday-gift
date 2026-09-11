@@ -297,136 +297,177 @@ const moments = [
   /* ---------------------------------------------------------
      12. REASONS I LOVE YOU — generated, revealed progressively
      --------------------------------------------------------- */
-  const reasonTemplates = [
-    'I love your laugh.',
-    'I love how our story started.',
-    'I really really really love YOur Ass.',
-    'I love listening to you talk.',
-    'I love how close we are and how we get closer every day.',
-    'I love YOur wet pussy.',
-    'I love your eyes.',
-    'I love your smile.',
-    'I love making you happy.',
-    'I love how much you appreciate things.',
-    'I love how respectful you are.',
-    'I love how much you\u2019re like me.',
-    'I love that you\u2019re \u0635\u0639\u064a\u062f\u064a\u0629.',
-    'I love that you\u2019re always trying to become better.',
-    'I love the way your mind works because you make me laugh so much.',
-    'I love the way you talk.',
-    'I love how you always worry that you\u2019re not doing enough, even though you\u2019re always trying your best.',
-    'I love waking up and finding a message from you.',
-    'I love your voice.',
-    'I love making you laugh.',
-    'I love how I can recognize your laugh instantly.',
-    'I love the way you look at me.',
-    'I love how you make me want to stay close to you.',
-    'I love that our conversations never feel boring.',
-    'I love that we can talk for hours and still have more to say.',
-    'I love how even the most random conversations with you feel special.',
-    'I love how I always look forward to seeing you.',
-    'I love the feeling I get when I know I\u2019m going to see you.',
-    'I love remembering our first date.',
-    'I love that our first date was on the day of the Zamalek match.',
-    'I love walking with you.',
-    'I love messing around with you.',
-    'I love how easily we laugh together.',
-    'I love how cute you were on our first date.',
-    'I love that our first date was so simple but still means so much to me.',
-    'I love every date we\u2019ve had since then.',
-    'I love how every time we go out together becomes another memory.',
-    'I love every minute I get to spend with you.',
-    'I love how I can miss you even when I just saw you.',
-    'I love waiting for the next time I get to see you.',
-    'I love that distance never managed to make us less close.',
-    'I love that we talked every single day.',
-    'I love that we could basically talk all day.',
-    'I love getting messages from you when I\u2019m away.',
-    'I love how we stayed so close even when we were far apart.',
-    'I love remembering all those days we spent talking during the vacation.',
-    'I love the feeling of knowing I\u2019m going to see you again after missing you.',
-    'I love the feeling I had when I finally saw you again.',
-    'I love our first hug.',
-    'I love remembering what it felt like to finally hug you.',
-    'I love that I could finally have you next to me instead of just talking to you from far away.',
-    'I love my first kiss on your cheek.',
-    'I love how such a small moment meant so much to me.',
-    'I love our first real kiss.',
-    'I love remembering the day we had our first kiss.',
-    'I love how happy we were that day.',
-    'I love how much closer we became after that.',
-    'I love everything that happened between us after that.',
-    'I love ElA7ya2 because it reminds me of you.',
-    'I love walking around ElA7ya2 with you.',
-    'I love all the conversations we\u2019ve had there.',
-    'I love all the times we laughed there.',
-    'I love that whenever I think about that place, I think about us.',
-    'I love how ElA7ya2 became part of our story.',
-    'I love all the memories we made there.',
-    'I love that you made an ordinary place feel special to me.',
-    'I love every time we went there, even when we weren\u2019t doing anything special.',
-    'I love how our best memories can come from the most random moments.',
-    'I love visiting you at your house.',
-    'I love every time I get to come see you.',
-    'I love that just being with you is enough.',
-    'I love that we don\u2019t need some huge plan to have a good time.',
-    'I love sitting with you even when nothing special is happening.',
-    'I love all the little things that are just ours.',
-    'I love how simply being around you can change my whole mood.',
-    'I love how happy I feel when I\u2019m with you.',
-    'I love the feeling of being next to you.',
-    'I love how I never want our time together to end.',
-    'I love how you understand me without me having to explain everything.',
-    'I love how you know the way I think.',
-    'I love how similar we are in so many ways.',
-    'I love how your personality caught my attention from the beginning.',
-    'I love that the more I know you, the more things I find to love about you.',
-    'I love how naturally you became part of my everyday life.',
-    'I love that having you in my day started feeling like something I never want to lose.',
-    'I love that everything between us started with just talking.',
-    'I love those little story replies you used to send me.',
-    'I love how happy I used to get when you found an excuse to talk to me.',
-    'I love that sometimes all it took was one little message from you to make my day better.',
-    'I love that I already knew you from school before I ever really knew you.',
-    'I love that I noticed something different about you from the beginning.',
-    'I love how my feelings for you grew without me even realizing it.',
-    'I love how every stage of us made me love you a little more.',
-    'I love how our relationship was built from so many tiny moments.',
-    'I love that I have so many memories with you that I can look back on and smile.',
-    'I love that you became one of the most important people in my life.',
-    'I love every little thing that made us who we are.',
-    'I love you because after everything we\u2019ve been through, I still find new reasons to love you every single day.',
-  ];
-  const TOTAL_REASONS = 100;
-  const reasonsGrid = document.getElementById('reasonsGrid');
-  const loadMoreBtn = document.getElementById('loadMoreReasons');
-  const BATCH_SIZE = 20;
-  let reasonsShown = 0;
+const reasonTemplates = [
+  'I love your laugh.',
+  'I love how our story started.',
+  'I really really really love YOur Ass.',
+  'I love listening to you talk.',
+  'I love how close we are and how we get closer every day.',
+  'I love YOur wet pussy.',
+  'I love your eyes.',
+  'I love your smile.',
+  'I love making you happy.',
+  'I love how much you appreciate things.',
+  'I love how respectful you are.',
+  'I love how much you’re like me.',
+  'I love that you’re صعيدية.',
+  'I love that you’re always trying to become better.',
+  'I love the way your mind works because you make me laugh so much.',
+  'I love the way you talk.',
+  'I love how you always worry that you’re not doing enough, even though you’re always trying your best.',
+  'I love waking up and finding a message from you.',
+  'I love your voice.',
+  'I love making you laugh.',
 
-  function renderReasonsBatch() {
-    const next = Math.min(reasonsShown + BATCH_SIZE, TOTAL_REASONS);
-    for (let i = reasonsShown; i < next; i++) {
-      const card = document.createElement('div');
-      card.className = 'reason-card';
-      card.style.transitionDelay = `${(i % BATCH_SIZE) * 40}ms`;
-      const text = reasonTemplates[i % reasonTemplates.length];
-      card.innerHTML = `
-        <span class="reason-num">Reason #${i + 1}</span>
-        <p class="reason-text">${text}</p>
-      `;
-      reasonsGrid.appendChild(card);
-      revealObserver.observe(card);
-    }
-    reasonsShown = next;
-    if (reasonsShown >= TOTAL_REASONS) {
-      loadMoreBtn.classList.add('hidden');
-    } else {
-      loadMoreBtn.textContent = `Show more reasons (${reasonsShown}/${TOTAL_REASONS})`;
-    }
+  'I love how easy everything feels with you.',
+  'I love how you can make a normal day feel like a good day.',
+  'I love when you randomly message me.',
+  'I love when you send me something and I immediately wanna talk to you about it.',
+  'I love how one message from you can completely change my mood.',
+  'I love how I still get happy when I see your name on my phone.',
+  'I love that I can talk to you about literally random shit.',
+  'I love that we never really needed a reason to keep talking.',
+  'I love how we somehow always end up talking for way longer than we planned.',
+  'I love how comfortable I feel with you.',
+  'I love being myself around you.',
+  'I love that I never feel like I have to act different around you.',
+  'I love how much I enjoy just having you around.',
+  'I love your face.',
+  'I love how cute you are when I’m actually standing next to you.',
+  'I love looking at you and just thinking how lucky I am.',
+  'I love how you became such a big part of my life without me even noticing it happening.',
+  'I love that I can remember so many little things about us and smile.',
+  'I love thinking about the first time you messaged me.',
+  'I love that you were the one who started that conversation.',
+  'I love that I already knew you before we actually started talking.',
+  'I love that I had already noticed you before all of this started.',
+  'I love that even back then I felt like there was something different about you.',
+  'I love how getting to know you made me like you even more.',
+  'I love how I slowly went from wanting to talk to you to not wanting to stop talking to you.',
+  'I love those stupid little story replies.',
+  'I love that you used to ask me to send you the videos from my stories.',
+  'I love how I knew exactly what to do when you gave me an excuse to talk to you.',
+  'I love how happy those little messages used to make me.',
+  'I love that sometimes the smallest things between us mean the most to me.',
+  'I love that we have so many memories that probably looked normal to everyone else.',
+  'I love that they don’t feel normal to me at all.',
+  'I love remembering our first date.',
+  'I love that I still remember that it was the day of the Zamalek match.',
+  'I love how much we walked that day.',
+  'I love how much we talked that day.',
+  'I love how much we laughed that day.',
+  'I love how we were just messing around and having fun.',
+  'I love how cute you were that day.',
+  'I love that our first date wasn’t some crazy perfect plan.',
+  'I love that it was just us spending time together.',
+  'I love that I got to see how good it feels to actually be with you.',
+  'I love every time I get to see you in real life.',
+  'I love that feeling right before I see you.',
+  'I love getting excited just because I know I’m about to see you.',
+  'I love how much I miss you when you’re not around.',
+  'I love that even after seeing you, I can still miss you later.',
+  'I love that being far away from you never stopped us from being close.',
+  'I love all the days we spent talking during the vacation.',
+  'I love how we could talk basically the whole day and still continue the next day.',
+  'I love that we never really ran out of things to say.',
+  'I love that distance just made me want to see you more.',
+  'I love remembering how badly I wanted to see you again.',
+  'I love the feeling of finally seeing you after missing you.',
+  'I love my first hug with you.',
+  'I love how nervous and happy I was when I finally hugged you.',
+  'I love that I could finally have you close to me after all that time.',
+  'I love my first kiss on your cheek.',
+  'I love that I still remember how that moment felt.',
+  'I love how something so small became such a big memory for me.',
+  'I love our first real kiss.',
+  'I love how happy we were that day.',
+  'I love how much closer we felt after that.',
+  'I love all the random days we spent together after that.',
+  'I love ElA7ya2.',
+  'I love that ElA7ya2 became our place without us even planning for it to.',
+  'I love walking there with you.',
+  'I love talking to you there.',
+  'I love laughing with you there.',
+  'I love that so many memories of us are connected to that place.',
+  'I love that I can think about ElA7ya2 and immediately think about you.',
+  'I love that a normal place became special just because you were there with me.',
+  'I love every random memory we made there.',
+  'I love going out with you even when we have absolutely nothing special planned.',
+  'I love visiting you at your house.',
+  'I love how every time I come see you it ends up being a good time.',
+  'I love that I don’t need anything special to be happy with you.',
+  'I love sitting with you.',
+  'I love walking with you.',
+  'I love talking with you.',
+  'I love doing absolutely nothing with you.',
+  'I love how you can make the simplest moments feel important.',
+  'I love that so much of what I love about us is just the little things.',
+  'I love how much history we already have together.',
+  'I love looking back at everything and realizing how much we’ve changed and how much closer we’ve become.',
+  'I love that there are so many versions of us that I remember.',
+  'I love the girl who first messaged me in that school group.',
+  'I love the girl I went on that first date with.',
+  'I love the girl I missed while I was away.',
+  'I love the girl I finally hugged again.',
+  'I love the girl I had my first kiss with.',
+  'I love the girl I kept making memories with in ElA7ya2.',
+  'I love the girl I keep choosing every day.',
+  'I love that somehow you became my favorite person.',
+  'I love that I get to call all of this ours.',
+  'I love that I have you.',
+  'I love us.',
+  'I love everything we’ve become.',
+  'I love every little thing that brought us here.',
+  'I love that our story started so randomly.',
+  'I love that one message gave me all of this.',
+  'I love that if I could go back, I would still want to talk to you.',
+  'I love that I would choose you again.',
+  'I love that after all this time, I still want more time with you.',
+  'I love that I still find new things to love about you.',
+  'I love that our story is still going.',
+  'I love that I’m still here making memories with you.',
+  'I love you because being with you just feels right.',
+  'I love you because somehow you became home to me.',
+  'I love you because you’re you.',
+  'And honestly, I love you for way more reasons than I could ever fit in these 100.'
+];
+
+const TOTAL_REASONS = 100;
+const reasonsGrid = document.getElementById('reasonsGrid');
+const loadMoreBtn = document.getElementById('loadMoreReasons');
+const BATCH_SIZE = 20;
+let reasonsShown = 0;
+
+function renderReasonsBatch() {
+  const next = Math.min(reasonsShown + BATCH_SIZE, TOTAL_REASONS);
+
+  for (let i = reasonsShown; i < next; i++) {
+    const card = document.createElement('div');
+    card.className = 'reason-card';
+    card.style.transitionDelay = `${(i % BATCH_SIZE) * 40}ms`;
+
+    const text = reasonTemplates[i];
+
+    card.innerHTML = `
+      <span class="reason-num">Reason #${i + 1}</span>
+      <p class="reason-text">${text}</p>
+    `;
+
+    reasonsGrid.appendChild(card);
+    revealObserver.observe(card);
   }
-  loadMoreBtn.addEventListener('click', renderReasonsBatch);
-  renderReasonsBatch(); // first batch of 20
 
+  reasonsShown = next;
+
+  if (reasonsShown >= TOTAL_REASONS) {
+    loadMoreBtn.classList.add('hidden');
+  } else {
+    loadMoreBtn.textContent = `Show more reasons (${reasonsShown}/${TOTAL_REASONS})`;
+  }
+}
+
+loadMoreBtn.addEventListener('click', renderReasonsBatch);
+renderReasonsBatch();
   /* ---------------------------------------------------------
      13. POLAROID WALL — 30 photos, randomized rotation
      --------------------------------------------------------- */

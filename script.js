@@ -48,7 +48,7 @@
     herName: 'Noouuuryyyy',
     yourName: 'Ahmed',
     relationshipStart: '2022-09-09T00:00:00', // <-- change to your real start date
-    photoCount: 30,       // gallery images: assets/images/1.jpg ... 30.jpg
+    photoCount: 29,       // gallery images: assets/images/1.jpg ... 29.jpg
     imageExt: 'jpg',      // change if you use png/webp
   };
 

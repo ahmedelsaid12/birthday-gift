@@ -187,7 +187,7 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
 
   function observeReveals(root = document) {
-    root.querySelectorAll('.fade-up, .reveal-text, .reveal-line, .reason-card, .polaroid')
+    root.querySelectorAll('.fade-up, .reveal-text, .reveal-line, .reason-card, .polaroid, .be-hero-line')
       .forEach(el => revealObserver.observe(el));
   }
 
@@ -784,6 +784,124 @@ renderReasonsBatch();
     iconUnmuted.style.display = userMuted ? 'none' : '';
     iconMuted.style.display = userMuted ? '' : 'none';
   });
+
+  /* ---------------------------------------------------------
+     17.5 CHAPTER TEN — "Before This Birthday Ends"
+     Live countdown to the end of her birthday (Sep 12, local
+     time), with a gentle no-reload / no-scroll crossfade into
+     a post-midnight message once the day turns over.
+     --------------------------------------------------------- */
+  (function birthdayEndChapter() {
+    const section = document.getElementById('birthday-end');
+    if (!section) return;
+
+    const eyebrowEl   = document.getElementById('beEyebrow');
+    const titleEl     = document.getElementById('beTitle');
+    const subEl       = document.getElementById('beSub');
+    const preEl       = document.getElementById('beMessagePre');
+    const heroLineEl  = document.getElementById('beHeroLine');
+    const post1El     = document.getElementById('beMessagePost1');
+    const countdownWrapEl = document.getElementById('beCountdownWrap');
+    const captionEl   = document.getElementById('beCountdownCaption');
+    const hoursEl      = document.getElementById('beHours');
+    const minutesEl    = document.getElementById('beMinutes');
+    const secondsEl    = document.getElementById('beSeconds');
+    const postEl       = document.getElementById('beMessagePost');
+    const postTitleEl  = document.getElementById('bePostTitle');
+
+    // A few soft floating hearts local to this section, same
+    // visual language as the hero's floating hearts.
+    (function spawnBirthdayEndHearts() {
+      const wrap = document.getElementById('birthdayEndHearts');
+      if (!wrap) return;
+      const count = window.innerWidth < 640 ? 5 : 9;
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.className = 'f-heart';
+        h.innerHTML = '❤';
+        const size = 10 + Math.random() * 16;
+        h.style.left = `${Math.random() * 100}%`;
+        h.style.fontSize = `${size}px`;
+        h.style.setProperty('--drift', `${(Math.random() - 0.5) * 100}px`);
+        h.style.animationDuration = `${12 + Math.random() * 10}s`;
+        h.style.animationDelay = `${Math.random() * 14}s`;
+        wrap.appendChild(h);
+      }
+    })();
+
+    /* Her birthday: September 12, local time. "End of birthday"
+       = the coming local midnight (Sep 12 -> Sep 13). We find
+       the most recent/current Sep 12 relative to now, so this
+       behaves correctly whenever the page is opened. */
+    function getBirthdayWindow(now) {
+      const year = now.getFullYear();
+      const bdayStart = new Date(year, 8, 12, 0, 0, 0, 0);   // Sep 12, 00:00 local
+      const bdayEnd   = new Date(year, 8, 13, 0, 0, 0, 0);   // Sep 13, 00:00 local (midnight)
+      return { bdayStart, bdayEnd };
+    }
+
+    let transitioned = false;
+
+    function renderPost() {
+      if (transitioned) return;
+      transitioned = true;
+      countdownWrapEl.classList.add('is-hidden');
+      titleEl.textContent = 'Your Birthday Is Over...';
+      subEl.textContent = 'but I still had one more thing to say.';
+      postEl.classList.add('is-visible');
+    }
+
+    function renderPre() {
+      countdownWrapEl.classList.remove('is-hidden');
+      postEl.classList.remove('is-visible');
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now = new Date();
+      const { bdayStart, bdayEnd } = getBirthdayWindow(now);
+
+      // Opened after midnight on the 13th (or any time outside
+      // the Sep 12 window, since we don't want a confusing
+      // "almost over" message on unrelated days) -> show the
+      // post-midnight state immediately, no countdown.
+      if (now >= bdayEnd) {
+        renderPost();
+        return;
+      }
+
+      // Opened before Sep 12 started this year, or during the
+      // 12th itself -> show the pre-midnight state with a live
+      // countdown to midnight.
+      renderPre();
+      const diff = Math.max(0, bdayEnd - now);
+      const totalSeconds = Math.floor(diff / 1000);
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      hoursEl.textContent = pad2(h);
+      minutesEl.textContent = pad2(m);
+      secondsEl.textContent = pad2(s);
+
+      if (now < bdayStart) {
+        captionEl.textContent = "Your birthday is coming.";
+      } else {
+        captionEl.textContent = "Your birthday isn't over yet.";
+      }
+
+      if (diff <= 0) {
+        clearInterval(intervalId);
+        renderPost();
+      }
+    }
+
+    tick();
+    const intervalId = setInterval(tick, 1000);
+
+    // Clean up if the page is torn down (bfcache navigations, etc.)
+    window.addEventListener('pagehide', () => clearInterval(intervalId));
+  })();
 
   /* ---------------------------------------------------------
      18. CONFETTI — finale section, triggered on view

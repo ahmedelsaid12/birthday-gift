@@ -43,6 +43,7 @@
   <button class="nav-dot" data-target="countdown" aria-label="Countdown"></button>
   <button class="nav-dot" data-target="birthday-end" aria-label="Before This Birthday Ends"></button>
   <button class="nav-dot" data-target="finale" aria-label="Finale"></button>
+  <button class="nav-dot" data-target="hearts" aria-label="75 Ways to Say It"></button>
 </nav>
 
 <!-- ============ MUSIC CONTROLLER ============ -->
@@ -348,6 +349,28 @@
     <button class="replay-btn" id="replayBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 00-14.6-4.6M4 14a8 8 0 0014.6 4.6"/></svg>
       <span>Relive it again</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ SECTION 12: 75 WAYS TO SAY IT ============ -->
+<section class="hearts-section" id="hearts">
+  <div class="section-glow"></div>
+  <div class="floating-hearts hearts-bg" id="langBgHearts" aria-hidden="true"></div>
+
+  <div class="container narrow hearts-inner">
+    <p class="section-eyebrow fade-up center">one last thing</p>
+    <h2 class="section-title serif-title fade-up center">75 Ways to Say It</h2>
+    <p class="section-sub fade-up center">"I love you" in every language I could find. Can you find yours?</p>
+
+    <div class="lang-heart" id="langHeart" role="img" aria-label="A heart built from the words I love you in 75 different languages"></div>
+
+    <p class="lang-count" id="langCount" aria-live="polite">0 of 75 languages</p>
+    <p class="lang-caption" id="langCaption">&nbsp;</p>
+
+    <button class="lang-replay" id="langReplay" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 00-14.6-4.6M4 14a8 8 0 0014.6 4.6"/></svg>
+      <span>Watch it come together again</span>
     </button>
   </div>
 </section>

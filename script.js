@@ -983,3 +983,361 @@ renderReasonsBatch();
   });
 
 })();
+
+
+/* =========================================================
+   19. 75 WAYS TO SAY IT — heart built from "I love you"
+   in 75 languages. Layout is computed on-device (words are
+   measured with the real font, then packed into the heart
+   shape so nothing overlaps), then assembled bottom-to-tip.
+   ========================================================= */
+(function languageHeart() {
+  const stage = document.getElementById('langHeart');
+  if (!stage) return;
+  const countEl = document.getElementById('langCount');
+  const capEl = document.getElementById('langCaption');
+  const replayBtn = document.getElementById('langReplay');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // [text, BCP-47 code, language name, (optional) hers]
+  const LOVE = [
+    ['أنا بحبك', 'ar', 'Arabic (Egyptian)', true],
+    ['I love you', 'en', 'English'],
+    ['Te amo', 'es', 'Spanish'],
+    ['Je t’aime', 'fr', 'French'],
+    ['Ich liebe dich', 'de', 'German'],
+    ['Ti amo', 'it', 'Italian'],
+    ['Eu te amo', 'pt', 'Portuguese'],
+    ['Я тебя люблю', 'ru', 'Russian'],
+    ['愛してる', 'ja', 'Japanese'],
+    ['사랑해', 'ko', 'Korean'],
+    ['我爱你', 'zh', 'Chinese (Mandarin)'],
+    ['Ngo oi nei', 'yue', 'Cantonese'],
+    ['मुझे तुमसे प्यार है', 'hi', 'Hindi'],
+    ['مجھے تم سے محبت ہے', 'ur', 'Urdu'],
+    ['আমি তোমাকে ভালোবাসি', 'bn', 'Bengali'],
+    ['நான் உன்னை காதலிக்கிறேன்', 'ta', 'Tamil'],
+    ['నేను నిన్ను ప్రేమిస్తున్నాను', 'te', 'Telugu'],
+    ['ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു', 'ml', 'Malayalam'],
+    ['म तिमीलाई माया गर्छु', 'ne', 'Nepali'],
+    ['මම ඔබට ආදරෙයි', 'si', 'Sinhala'],
+    ['دوستت دارم', 'fa', 'Persian'],
+    ['Seni seviyorum', 'tr', 'Turkish'],
+    ['אני אוהב אותך', 'he', 'Hebrew'],
+    ['Σ’ αγαπώ', 'el', 'Greek'],
+    ['Ik hou van je', 'nl', 'Dutch'],
+    ['Jag älskar dig', 'sv', 'Swedish'],
+    ['Jeg elsker deg', 'no', 'Norwegian'],
+    ['Jeg elsker dig', 'da', 'Danish'],
+    ['Minä rakastan sinua', 'fi', 'Finnish'],
+    ['Ég elska þig', 'is', 'Icelandic'],
+    ['Kocham cię', 'pl', 'Polish'],
+    ['Miluji tě', 'cs', 'Czech'],
+    ['Ľúbim ťa', 'sk', 'Slovak'],
+    ['Szeretlek', 'hu', 'Hungarian'],
+    ['Te iubesc', 'ro', 'Romanian'],
+    ['Обичам те', 'bg', 'Bulgarian'],
+    ['Volim te', 'hr', 'Croatian'],
+    ['Ljubim te', 'sl', 'Slovenian'],
+    ['Те сакам', 'mk', 'Macedonian'],
+    ['Я тебе кохаю', 'uk', 'Ukrainian'],
+    ['Aš tave myliu', 'lt', 'Lithuanian'],
+    ['Es tevi mīlu', 'lv', 'Latvian'],
+    ['Ma armastan sind', 'et', 'Estonian'],
+    ['Të dua', 'sq', 'Albanian'],
+    ['Tá grá agam duit', 'ga', 'Irish'],
+    ['Rwy’n dy garu di', 'cy', 'Welsh'],
+    ['Tha gaol agam ort', 'gd', 'Scottish Gaelic'],
+    ['T’estimo', 'ca', 'Catalan'],
+    ['Maite zaitut', 'eu', 'Basque'],
+    ['Quérote', 'gl', 'Galician'],
+    ['Inħobbok', 'mt', 'Maltese'],
+    ['Mi amas vin', 'eo', 'Esperanto'],
+    ['Ech hunn dech gär', 'lb', 'Luxembourgish'],
+    ['Ek is lief vir jou', 'af', 'Afrikaans'],
+    ['Nakupenda', 'sw', 'Swahili'],
+    ['Ngiyakuthanda', 'zu', 'Zulu'],
+    ['Mo nifẹ rẹ', 'yo', 'Yoruba'],
+    ['Ahụrụ m gị n’anya', 'ig', 'Igbo'],
+    ['Ina son ki', 'ha', 'Hausa'],
+    ['እወድሻለሁ', 'am', 'Amharic'],
+    ['Waan ku jeclahay', 'so', 'Somali'],
+    ['Aku cinta kamu', 'id', 'Indonesian'],
+    ['Saya cintakan awak', 'ms', 'Malay'],
+    ['Mahal kita', 'fil', 'Filipino'],
+    ['Anh yêu em', 'vi', 'Vietnamese'],
+    ['ฉันรักเธอ', 'th', 'Thai'],
+    ['ខ្ញុំស្រលាញ់អ្នក', 'km', 'Khmer'],
+    ['ချစ်တယ်', 'my', 'Burmese'],
+    ['Би чамд хайртай', 'mn', 'Mongolian'],
+    ['Мен сені сүйемін', 'kk', 'Kazakh'],
+    ['მიყვარხარ', 'ka', 'Georgian'],
+    ['Սիրում եմ քեզ', 'hy', 'Armenian'],
+    ['Aloha wau iā ʻoe', 'haw', 'Hawaiian'],
+    ['Aroha au ki a koe', 'mi', 'Māori'],
+    ['Mwen renmen ou', 'ht', 'Haitian Creole']
+  ];
+  const N = LOVE.length; // 75
+
+  /* ---------- helpers ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(1209);
+  const FONT = '"Jost", "Segoe UI", system-ui, sans-serif';
+  const mctx = document.createElement('canvas').getContext('2d');
+  const measure = (text, fs) => {
+    mctx.font = `500 ${fs}px ${FONT}`;
+    return mctx.measureText(text).width * 1.03;
+  };
+
+  /* ---------- heart geometry (logical 1000-wide space) ---------- */
+  const W = 1000, MARGIN = 8;
+  const f = (X, Y) => Math.pow(X * X + Y * Y - 1, 3) - X * X * Y * Y * Y; // <= 0 inside
+  let xMax = 0, yTop = -9, yBot = 9;
+  for (let X = 0; X <= 1.4; X += 0.004) {
+    for (let Y = -1.4; Y <= 1.5; Y += 0.004) {
+      if (f(X, Y) <= 0) {
+        if (X > xMax) xMax = X;
+        if (Y > yTop) yTop = Y;
+        if (Y < yBot) yBot = Y;
+      }
+    }
+  }
+  const S = (W / 2 - MARGIN) / xMax;
+  // On phones the heart is drawn taller so the words can be bigger and readable.
+  let STRETCH = 1, H = 0, cy = 0;
+  function setGeometry() {
+    STRETCH = window.innerWidth < 640 ? 1.45 : 1;
+    H = Math.round((yTop - yBot) * S * STRETCH + MARGIN * 2);
+    cy = MARGIN + yTop * S * STRETCH;
+  }
+  setGeometry();
+  const inside = (px, py) => f((px - W / 2) / S, (cy - py) / (S * STRETCH)) <= 0;
+
+  function segmentsFor(fs) {
+    const rh = fs * 1.36, out = [];
+    for (let top = MARGIN; top + rh <= H - MARGIN + 2; top += rh) {
+      const ys = [top + rh * 0.06, top + rh * 0.5, top + rh * 0.94];
+      let start = null;
+      for (let x = 0; x <= W; x += 2) {
+        const ok = ys.every(y => inside(x, y));
+        if (ok && start === null) start = x;
+        if (start !== null && (!ok || x + 2 > W)) {
+          const end = ok ? x : x - 2;
+          if (end - start > fs * 2.2) out.push({ top, rh, x0: start + 2, x1: end - 2 });
+          start = null;
+        }
+      }
+    }
+    return out;
+  }
+
+  // Best-fit-decreasing: widest rows take the longest phrases.
+  function pack(fs) {
+    const gap = fs * 0.62;
+    const widths = LOVE.map(l => measure(l[0], fs));
+    const segs = segmentsFor(fs).map(s => ({ ...s, cap: s.x1 - s.x0, used: 0, items: [] }));
+    const bySize = segs.slice().sort((a, b) => b.cap - a.cap);
+    const left = LOVE.map((_, i) => i).sort((a, b) => widths[b] - widths[a]);
+    for (const s of bySize) {
+      for (;;) {
+        const room = s.cap - s.used - (s.items.length ? gap : 0);
+        const k = left.findIndex(i => widths[i] <= room);
+        if (k < 0) break;
+        const i = left.splice(k, 1)[0];
+        s.used += widths[i] + (s.items.length ? gap : 0);
+        s.items.push(i);
+      }
+    }
+    return left.length ? null : { fs, gap, widths, segs: segs.filter(s => s.items.length) };
+  }
+
+  function bestLayout() {
+    let lo = 14, hi = 60, best = null;
+    for (let i = 0; i < 18; i++) {
+      const mid = (lo + hi) / 2, r = pack(mid);
+      if (r) { best = r; lo = mid; } else { hi = mid; }
+    }
+    return best || pack(14);
+  }
+
+  /* soft blush heart behind the words, so the shape reads even mid-build */
+  function silhouette() {
+    const left = [], inner = [];
+    for (let y = 0; y <= H; y += 3) {
+      let xl = null, xe = null;
+      for (let x = 0; x <= W / 2; x += 2) {
+        if (inside(x, y)) { if (xl === null) xl = x; xe = x; }
+        else if (xl !== null) break;
+      }
+      if (xl !== null) { left.push([xl, y]); inner.push([xe, y]); }
+    }
+    const pts = left.concat(inner.slice().reverse());
+    const mirror = pts.map(([x, y]) => [W - x, y]).reverse();
+    const all = pts.concat(mirror).map(p => p.join(',')).join(' ');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('class', 'lang-silhouette');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<defs><radialGradient id="langSilGrad" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fbeae7"/><stop offset="100%" stop-color="#f5d5d0"/></radialGradient></defs>
+      <polygon points="${all}" fill="url(#langSilGrad)"/>`;
+    return svg;
+  }
+
+  /* ---------- render ---------- */
+  let words = [];       // [{el, y}]
+  let timers = [];
+  let started = false;
+
+  function build() {
+    const L = bestLayout();
+    if (!L) return false;
+    stage.style.aspectRatio = `${W} / ${H}`;
+    stage.innerHTML = '';
+    stage.appendChild(silhouette());
+    words = [];
+    const palette = ['c1', 'c2', 'c3', 'c1', 'c2', 'c3', 'c4'];
+    L.segs.forEach(s => {
+      const order = s.items.slice().sort(() => rng() - 0.5);
+      const total = order.reduce((a, i) => a + L.widths[i], 0);
+      const n = order.length;
+      const gap = n > 1 ? Math.min(L.gap * 2.2, (s.cap - total) / (n - 1)) : 0;
+      let x = s.x0 + (s.cap - (total + gap * (n - 1))) / 2;
+      const y = s.top + (s.rh - L.fs) / 2;
+      order.forEach(i => {
+        const [text, lang, name, hers] = LOVE[i];
+        const el = document.createElement('span');
+        el.className = 'lang-word ' + (hers ? 'hers' : palette[Math.floor(rng() * palette.length)]);
+        el.textContent = text;
+        el.lang = lang;
+        el.dataset.name = name;
+        el.style.left = (x / W * 100) + '%';
+        el.style.top = (y / H * 100) + '%';
+        el.style.fontSize = (L.fs / W * 100) + 'cqw';
+        stage.appendChild(el);
+        words.push({ el, y: y + (rng() - 0.5) * H * 0.2 });
+        x += L.widths[i] + gap;
+      });
+    });
+    return true;
+  }
+
+  function setCount(n) {
+    countEl.classList.remove('done');
+    countEl.textContent = `${n} of ${N} languages`;
+  }
+  function finish() {
+    stage.classList.add('complete');
+    countEl.classList.add('done');
+    countEl.textContent = `${N} languages • one feeling ❤`;
+    capEl.textContent = 'Tap any word to see its language';
+    replayBtn.classList.add('show');
+  }
+
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    stage.classList.remove('complete');
+    replayBtn.classList.remove('show');
+    capEl.innerHTML = '&nbsp;';
+    words.forEach(w => w.el.classList.remove('on', 'picked'));
+    setCount(0);
+    if (reduceMotion) {
+      words.forEach(w => w.el.classList.add('on'));
+      finish();
+      return;
+    }
+    // Fill up from the tip of the heart toward the top, like love rising.
+    const seq = words.slice().sort((a, b) => b.y - a.y);
+    const STEP = 85;
+    seq.forEach((w, i) => {
+      timers.push(setTimeout(() => {
+        w.el.classList.add('on');
+        setCount(i + 1);
+      }, 350 + i * STEP));
+    });
+    timers.push(setTimeout(finish, 350 + N * STEP + 500));
+  }
+
+  /* ---------- interaction: tap/hover a word to see its language ---------- */
+  let capTimer = null;
+  function showName(el) {
+    if (!stage.classList.contains('complete')) return;
+    stage.querySelectorAll('.picked').forEach(p => p.classList.remove('picked'));
+    el.classList.add('picked');
+    clearTimeout(capTimer);
+    capEl.textContent = el.classList.contains('hers')
+      ? `${el.dataset.name} — this one's yours ❤`
+      : el.dataset.name;
+    capTimer = setTimeout(() => {
+      el.classList.remove('picked');
+      capEl.textContent = 'Tap any word to see its language';
+    }, 2600);
+  }
+  stage.addEventListener('pointerover', e => {
+    const el = e.target.closest('.lang-word');
+    if (el && e.pointerType === 'mouse') showName(el);
+  });
+  stage.addEventListener('click', e => {
+    const el = e.target.closest('.lang-word');
+    if (el) showName(el);
+  });
+  replayBtn.addEventListener('click', play);
+
+  let wasNarrow = window.innerWidth < 640;
+  window.addEventListener('resize', () => {
+    const narrow = window.innerWidth < 640;
+    if (narrow === wasNarrow || !words.length) return;
+    wasNarrow = narrow;
+    const wasStarted = started;
+    timers.forEach(clearTimeout); timers = [];
+    setGeometry();
+    if (!build()) return;
+    if (wasStarted) { words.forEach(w => w.el.classList.add('on')); finish(); }
+  });
+
+  /* ---------- start ---------- */
+  function init() {
+    try {
+      if (!build()) return;
+    } catch (err) { console.error('language heart failed', err); return; }
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (en.isIntersecting && !started) {
+          started = true;
+          obs.disconnect();
+          play();
+        }
+      });
+    }, { threshold: 0.35 }).observe(stage);
+  }
+  const fontsReady = (document.fonts && document.fonts.load)
+    ? document.fonts.load('500 24px Jost').catch(() => {}).then(() => document.fonts.ready)
+    : Promise.resolve();
+  fontsReady.then(init);
+
+  // soft floating hearts behind the section, same as the other chapters
+  (function bgHearts() {
+    const wrap = document.getElementById('langBgHearts');
+    if (!wrap) return;
+    const count = window.innerWidth < 640 ? 5 : 9;
+    for (let i = 0; i < count; i++) {
+      const h = document.createElement('div');
+      h.className = 'f-heart';
+      h.innerHTML = '❤';
+      h.style.left = `${Math.random() * 100}%`;
+      h.style.fontSize = `${10 + Math.random() * 16}px`;
+      h.style.setProperty('--drift', `${(Math.random() - 0.5) * 100}px`);
+      h.style.animationDuration = `${12 + Math.random() * 10}s`;
+      h.style.animationDelay = `${Math.random() * 14}s`;
+      wrap.appendChild(h);
+    }
+  })();
+})();
